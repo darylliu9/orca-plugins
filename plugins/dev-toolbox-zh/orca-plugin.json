@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "dev-toolbox-zh",
+  "publisher": "darylliu9",
+  "name": "开发工具箱（中文版）",
+  "version": "0.1.0",
+  "execution": "sandboxed-ui",
+  "description": "53 款离线工具，支持中文搜索、粘贴识别、格式化、编码与转换。",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "toolbox",
+        "title": "开发工具箱",
+        "icon": "wrench",
+        "entry": "panel/index.html"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
