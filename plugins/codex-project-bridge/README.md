@@ -1,10 +1,10 @@
 # Codex Project Bridge（Daryl 维护版）
 
-整理时间 2026-12-26-22:54（北京时间）
+整理时间 2026-12-27-00:04（北京时间）
 
 维护版 1.1.1 从默认 Codex Desktop 实例批量添加本地项目到 Orca。侧栏预选已展开的项目，支持按名称或路径筛选、手动勾选及全选。
 
-Import local projects from Codex Desktop into Orca. Start with expanded projects, pick a few folders by name or path, or add everything that is available. This independent plugin is maintained by Daryl for a private local Orca installation.
+Import local projects from Codex Desktop into Orca. Start with expanded projects, pick a few folders by name or path, or add everything that is available. Daryl maintains this plugin for personal use and shares its source in the public `darylliu9/orca-plugins` repository.
 
 [中文说明](#中文说明) · [本机安装与回退](../../README.md)
 

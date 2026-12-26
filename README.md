@@ -1,13 +1,13 @@
 # Daryl Orca Plugins
 
-整理时间 2026-12-26-22:53（北京时间）
+整理时间 2026-12-27-00:04（北京时间）
 
-此私有仓库按目录维护 Daryl 在本机使用的 Orca 插件。每款插件的清单、版本、测试和安装入口均独立。
+本仓库公开了 Daryl 为自己维护的两款 Orca 插件源码。每款插件都有独立的目录、清单、版本、测试和本机安装入口。
 
 | 插件 | 版本 | 插件键 | 来源与许可 |
 | --- | --- | --- | --- |
 | [项目看板](plugins/project-board/README.md) | 0.3.4 | darylliu9.project-board | boge-si/orca-project-board 0.3.3，保留 [MIT 许可](plugins/project-board/LICENSE) |
-| [Codex Project Bridge](plugins/codex-project-bridge/README.md) | 1.1.1 | darylliu9.codex-project-bridge | darylliu9 原作 1.1.0，私用，原仓库未附独立许可 |
+| [Codex Project Bridge](plugins/codex-project-bridge/README.md) | 1.1.1 | darylliu9.codex-project-bridge | darylliu9 原作 1.1.0，原仓库未附独立许可 |
 
 ## 在仓库根目录安装
 
