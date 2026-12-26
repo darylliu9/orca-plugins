@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "project-board",
+  "publisher": "darylliu9",
+  "name": "项目看板（Daryl 维护版）",
+  "version": "0.3.4",
+  "license": "MIT",
+  "repository": "https://github.com/darylliu9/orca-plugins/tree/main/plugins/project-board",
+  "description": "项目看板（Daryl 维护版）：按项目查看里程碑、任务、智能体和工作树，支持本地分组及只读 MCP 查询。",
+  "engines": {
+    "orca": ">=1.4.318"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "daryl-orca-project-board",
+        "command": "npx",
+        "args": ["--yes", "https://github.com/boge-si/orca-project-board/releases/download/v0.3.3/orca-project-board-mcp-0.3.3.tgz"]
+      }
+    ],
+    "panels": [
+      {
+        "id": "project-board",
+        "title": "项目看板 · Daryl 维护版",
+        "icon": "bar-chart-3",
+        "entry": "panel.html",
+        "ui": "html"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "history:read" },
+    { "kind": "storage:own" }
+  ]
+}

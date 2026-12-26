@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 2,
+  "id": "codex-project-bridge",
+  "publisher": "darylliu9",
+  "name": "Codex Project Bridge（Daryl 维护版）",
+  "version": "1.1.1",
+  "description": "Daryl 维护版。Import local projects from Codex Desktop into Orca. Start with expanded projects, filter by name or path, or select all.",
+  "engines": {
+    "orca": ">=1.4.315"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "codex-project-bridge",
+        "title": "Codex Project Bridge · Daryl 维护版",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [],
+  "repository": "https://github.com/darylliu9/orca-plugins/tree/main/plugins/codex-project-bridge",
+  "author": {
+    "name": "darylliu9",
+    "url": "https://github.com/darylliu9"
+  }
+}
