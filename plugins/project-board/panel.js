@@ -1763,7 +1763,7 @@ async function save(layout,share=false,link=null){
   if(!targetId||targetId!==activeProjectId||(project.value&&project.value!==targetId)) return
   ++projectsSeq
   saving=true
-  project.disabled=true
+  setProjectDisabled(true)
   el('refresh').disabled=true
   sheet.setAttribute('aria-busy','true')
   try{
@@ -1797,7 +1797,7 @@ async function save(layout,share=false,link=null){
   }finally{
     saving=false
     sheet.removeAttribute('aria-busy')
-    project.disabled=false
+    setProjectDisabled(false)
     el('refresh').disabled=false
   }
 }
@@ -1956,7 +1956,7 @@ async function loadBoard(reload=false,background=false){
   const pToken=reload?++projectsSeq:projectsSeq
   refreshing=true
   el('refresh').disabled=true
-  project.disabled=reload
+  setProjectDisabled(reload||saving)
   el('stamp').textContent='更新中…'
   if(!data)view.innerHTML=empty('正在读取本机数据…','refresh')
   try{
@@ -1968,7 +1968,7 @@ async function loadBoard(reload=false,background=false){
     }
     if(token!==seq)return
     alertText=''
-    project.disabled=!id||saving
+    setProjectDisabled(!id||saving)
     if(id!==activeProjectId){
       resetProjectState(id)
     }
@@ -2013,8 +2013,25 @@ async function loadBoard(reload=false,background=false){
     if(token===seq){
       refreshing=false
       el('refresh').disabled=saving
-      project.disabled=!project.value||saving
+      setProjectDisabled(!project.value||saving)
     }
+  }
+}
+
+function setProjectDisabled(disabled){
+  project.disabled=disabled
+  el('prevProject').disabled=el('nextProject').disabled=disabled||project.options.length<2
+}
+
+// 原生下拉菜单在嵌入式面板失焦时会关闭。相邻切换复用同一套确认、存储与请求逻辑。
+for(const [id,step] of [['prevProject',-1],['nextProject',1]]){
+  const button=el(id)
+  button.innerHTML=icon('right')
+  button.onclick=()=>{
+    const count=project.options.length
+    if(project.disabled||count<2)return
+    project.selectedIndex=(project.selectedIndex+step+count)%count
+    project.dispatchEvent(new Event('change'))
   }
 }
 

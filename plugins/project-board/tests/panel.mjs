@@ -138,6 +138,14 @@ try{
   select('#query').dispatchEvent(new window.Event('input',{bubbles:true}))
   assert.equal(select('#amount').textContent,'命中 0 / 1 项')
   console.log('通过 · 六个视图、筛选和搜索')
+  click('#nextProject')
+  await settle()
+  assert.equal(select('#project').value,'b')
+  assert.ok(!select('#view').textContent.includes('任务 <img'))
+  click('#prevProject')
+  await settle()
+  assert.equal(select('#project').value,'a')
+  assert.ok(select('#view').textContent.includes('自动分组'))
   failing=true
   switchTo('b')
   await settle()
@@ -165,6 +173,8 @@ try{
   await settle()
   assert.ok(select('#view').textContent.includes('打开一个本机项目'))
   assert.equal(select('#project').disabled,true)
+  assert.equal(select('#prevProject').disabled,true)
+  assert.equal(select('#nextProject').disabled,true)
   console.log('通过 · 跨项目切换、失败重试、同项目缓存、空项目和无项目状态')
 
   // === v0.3 Tests: Refresh Trust, Unsaved Edit Warning, Revision Conflict, Degraded State ===
